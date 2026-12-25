@@ -1,343 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WEREVUL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --white: #ffffff;
-      --off:   #f5f5f5;
-      --border: #e8e8e8;
-      --text:  #111111;
-      --muted: #888888;
-      --accent: #111111;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--white);
-      color: var(--text);
-    }
-
-    /* NAV */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 3rem;
-      display: flex; align-items: center; justify-content: space-between;
-      height: 56px;
-    }
-    .nav-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem; letter-spacing: 3px;
-      color: var(--text); text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      font-size: .8rem; font-weight: 500;
-      color: var(--muted); text-decoration: none;
-      letter-spacing: .5px;
-      transition: color .15s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* HERO */
-    .hero {
-      border-bottom: 1px solid var(--border);
-      padding: 7rem 3rem 5rem;
-      text-align: center;
-    }
-    .hero-tag {
-      display: inline-block;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: .3rem 1rem;
-      font-size: .72rem; font-weight: 600;
-      letter-spacing: 2px; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 2rem;
-    }
-    .hero h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(7rem, 24vw, 16rem);
-      letter-spacing: 4px; line-height: .88;
-      color: var(--text);
-    }
-    .hero-sub {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(1rem, 3vw, 1.6rem);
-      letter-spacing: 8px;
-      color: transparent;
-      -webkit-text-stroke: 1px var(--muted);
-      display: block; margin-top: .75rem;
-    }
-    .pronunciation {
-      display: inline-flex; align-items: center; gap: .5rem;
-      margin-top: 2.5rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: .6rem 1.25rem;
-      font-size: .83rem; color: var(--muted);
-    }
-    .pronunciation strong { color: var(--text); font-style: italic; }
-    .btn-row { display: flex; gap: .75rem; justify-content: center; margin-top: 2rem; }
-    .btn {
-      padding: .6rem 1.4rem; border-radius: 6px;
-      font-size: .83rem; font-weight: 600; text-decoration: none;
-      transition: opacity .15s;
-    }
-    .btn:hover { opacity: .75; }
-    .btn-dark { background: var(--text); color: #fff; }
-    .btn-outline { border: 1px solid var(--border); color: var(--text); }
-
-    /* PAGE WRAPPER */
-    .page { max-width: 980px; margin: 0 auto; padding: 0 2rem; }
-
-    /* SECTION */
-    .section { padding: 4.5rem 0; border-bottom: 1px solid var(--border); }
-    .section:last-child { border-bottom: none; }
-    .section-label {
-      font-size: .68rem; font-weight: 600; letter-spacing: 3px;
-      text-transform: uppercase; color: var(--muted); margin-bottom: .5rem;
-    }
-    .section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.8rem; letter-spacing: 2px;
-      margin-bottom: 2rem;
-    }
-
-    /* ABOUT */
-    .about-text {
-      font-size: 1.05rem; line-height: 1.85;
-      color: #444; max-width: 700px;
-    }
-    .about-text strong { color: var(--text); }
-
-    /* TEAM */
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 1px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .team-card {
-      background: var(--white);
-      padding: 1.75rem 1.25rem;
-      text-align: center;
-      transition: background .15s;
-    }
-    .team-card:hover { background: var(--off); }
-    .avatar {
-      width: 52px; height: 52px; border-radius: 50%;
-      background: var(--off);
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.1rem; color: var(--text);
-      margin: 0 auto .9rem;
-    }
-    .team-card h4 { font-size: .85rem; font-weight: 600; line-height: 1.35; }
-    .team-card a {
-      display: inline-block; margin-top: .4rem;
-      font-size: .75rem; color: var(--muted); text-decoration: none;
-    }
-    .team-card a:hover { color: var(--text); }
-
-    /* TIMELINE */
-    .timeline { display: flex; flex-direction: column; }
-    .tl-item {
-      display: grid;
-      grid-template-columns: 110px 1fr auto;
-      align-items: center;
-      gap: 1.5rem;
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .tl-item:last-child { border-bottom: none; }
-    .tl-date {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1rem; letter-spacing: 1px;
-      color: var(--muted);
-    }
-    .tl-content h4 { font-size: .9rem; font-weight: 600; margin-bottom: .2rem; }
-    .tl-content p { font-size: .8rem; color: var(--muted); }
-    .tl-action a {
-      display: inline-block;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: .4rem .9rem;
-      font-size: .75rem; font-weight: 600;
-      color: var(--text); text-decoration: none;
-      white-space: nowrap;
-      transition: background .15s;
-    }
-    .tl-action a:hover { background: var(--off); }
-    .tl-soon {
-      font-size: .72rem; font-weight: 600;
-      letter-spacing: 1px; text-transform: uppercase;
-      color: var(--border);
-    }
-
-    /* LINKS */
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .link-card {
-      background: var(--white);
-      padding: 1.5rem;
-      text-decoration: none; color: var(--text);
-      display: flex; align-items: center; gap: 1rem;
-      transition: background .15s;
-    }
-    .link-card:hover { background: var(--off); }
-    .link-icon {
-      width: 44px; height: 44px; border-radius: 10px;
-      background: var(--off); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; flex-shrink: 0;
-    }
-    .link-card h4 { font-size: .88rem; font-weight: 600; margin-bottom: .15rem; }
-    .link-card p { font-size: .77rem; color: var(--muted); }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 3rem;
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: .78rem; color: var(--muted);
-    }
-    footer strong { color: var(--text); font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; }
-
-    @media (max-width: 600px) {
-      nav { padding: 0 1rem; }
-      .nav-links { display: none; }
-      .hero { padding: 5rem 1.5rem 4rem; }
-      .tl-item { grid-template-columns: 80px 1fr; }
-      .tl-action { grid-column: 1 / -1; }
-      footer { flex-direction: column; gap: .5rem; text-align: center; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WereVul | Vulnerable method finder for Java</title>
+<meta name="description" content="WereVul takes a Java repository and a CWE ID and ranks the methods most likely to contain the vulnerability, using only models that run on your machine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -6 42 42'%3E%3Cpath d='M0 0H8L15 18 21 5 28 18 34 0H42L31 30H25L21 21 17 30H11Z' fill='%23057e98'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"DM Mono";src:url(assets/fonts/DMMono-Regular.ttf);font-display:swap}
+@font-face{font-family:"DM Sans";font-weight:400;src:url(assets/fonts/DMSans-Regular.ttf);font-display:swap}
+@font-face{font-family:"DM Sans";font-weight:700;src:url(assets/fonts/DMSans-Bold.ttf);font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#0d2036;--sub:#506578;--bg:#f8f8f3;--sheet:#fffefa;--line:#d6deda;--navy:#071733;--cyan:#77e8f4;--teal:#006779;--wash:#e1f2f2}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:16px/1.6 "DM Sans",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid #1297bc;outline-offset:3px}
+.wrap{width:min(88%,1080px);margin:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:60px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;letter-spacing:-.05em;color:var(--ink);text-decoration:none}
+.links{display:flex;gap:24px;overflow-x:auto}
+.links a{color:#38536a;text-decoration:none;font-size:15px;white-space:nowrap;padding:8px 0}
+.links a:hover{color:var(--teal)}
+.hero{background:var(--navy);color:#effaff;overflow:hidden;position:relative}
+.hero .wrap{position:relative;z-index:1;padding:88px 0 96px}
+.hero img{position:absolute;right:0;bottom:0;width:min(52%,900px);-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.055em;max-width:9.5em}
+.hero p{max-width:27em;margin-top:20px;color:#c3d6e0;font-size:18px}
+.hero .say{font-size:14.5px;color:#9db6c4}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;background:var(--cyan);color:var(--navy)}
+.btn.ghost{background:var(--navy);color:#effaff;border:1px solid #48647c}
+section{padding:72px 0 0}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.12;letter-spacing:-.045em;margin-bottom:16px}
+h3{font-size:18px;letter-spacing:-.025em;line-height:1.3}
+.lead{max-width:42em;color:var(--sub);font-size:17px}
+.lead+.lead{margin-top:14px}
+.lead strong{color:var(--ink)}
+.io{margin-top:28px;background:var(--navy);color:#effaff;border-radius:10px;padding:22px 26px;font-size:19px;font-weight:700}
+.io span{color:var(--cyan)}
+ol.steps{list-style:none;padding:0;margin-top:32px;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:90px 240px 1fr auto;gap:22px;padding:19px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps p,.note,td small{color:var(--sub)}
+.mono{font-family:"DM Mono",monospace;font-size:14px;color:var(--teal)}
+.tag{font-size:13px;font-weight:700;border-radius:6px;padding:3px 10px;white-space:nowrap;background:var(--wash);color:var(--teal)}
+.tag.next{background:#fdf0d5;color:#7d4d00}
+.tag.on{background:#e3eafb;color:#24489c}
+figure{margin-top:30px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+figcaption,.note{font-size:14.5px;color:var(--sub);margin-top:12px;max-width:52em}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 48px;margin-top:32px}
+.feats p{color:var(--sub);margin-top:4px}
+.scroll{overflow-x:auto;margin-top:24px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-size:14px;color:var(--sub);font-weight:400}
+th,td{padding:13px 18px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td small{display:block;font-size:14px}
+.when{white-space:nowrap}
+.n{font-family:"DM Mono",monospace;white-space:nowrap;text-align:right}
+th.n{font-family:inherit}
+.sub{margin-top:44px}
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+.docs a{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:20px 22px;text-decoration:none;color:var(--ink)}
+.docs a:hover{border-color:var(--teal)}
+.docs p{color:var(--sub);font-size:15px;margin-top:4px}
+.team{list-style:none;padding:0;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:18px;font-weight:700}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0;color:var(--sub);font-size:14.5px}
+@media(max-width:800px){
+nav .wrap{flex-wrap:wrap;gap:0 24px;padding-top:10px}.links{width:100%;gap:20px}
+html{scroll-padding-top:100px}
+.hero .wrap{padding:56px 0 250px}.hero img{width:640px;right:-60px}
+.steps li{grid-template-columns:1fr auto;gap:4px 14px}.steps h3,.steps p{grid-column:1/-1}.steps .tag{grid-area:1/2}
+.feats,.docs{grid-template-columns:1fr}section{padding-top:56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<nav><div class="wrap">
+<a class="brand" href="#top"><svg width="36" height="26" viewBox="0 0 42 31" aria-hidden="true"><path d="M0 0H8L15 18 21 5 28 18 34 0H42L31 30H25L21 21 17 30H11Z" fill="#0d2036"/><circle cx="21" cy="3" r="3.1" fill="#106edc"/></svg>WereVul</a>
+<div class="links"><a href="#about">About</a><a href="#how">How it works</a><a href="#product">Product</a><a href="#results">Results</a><a href="#plan">Plan</a><a href="#documents">Documents</a><a href="#team">Team</a></div>
+</div></nav>
 
-<nav>
-  <a class="nav-logo" href="#">WEREVUL</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#team">Team</a></li>
-
-    <li><a href="#links">Links</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-tag">CS491 &nbsp;·&nbsp; Senior Design Project</div>
-  <h1>WEREVUL</h1>
-  <span class="hero-sub">Vulnerability Detection &amp; Patch Creation</span>
-  <div class="pronunciation">
-    Pronunciation: &nbsp;<strong>"wear-ee-vul"</strong>&nbsp; — <em>were</em> (werewolf) + <em>vul</em> (vulnerability) &nbsp;·&nbsp; <em>were</em> or <em>where</em>?
-  </div>
-  <div class="btn-row">
-    <a class="btn btn-dark" href="https://github.com/werevul" target="_blank">GitHub</a>
-    <a class="btn btn-outline" href="#about">Learn More</a>
-  </div>
+<header class="hero" id="top">
+<img src="assets/lighthouse.svg" alt="">
+<div class="wrap">
+<h1>Find the vulnerable method</h1>
+<p>Give WereVul a Java repository and a weakness type. It ranks the methods most likely to contain the vulnerability, and your code never leaves your computer.</p>
+<p class="say">Say “wear-ee-vul”: <em>were</em> (werewolf) + <em>vul</em> (vulnerability).</p>
+<div class="btns"><a class="btn" href="#how">See how it works</a><a class="btn ghost" href="#documents">Presentations</a></div>
 </div>
+</header>
 
-<div class="page">
+<main class="wrap">
+<section id="about">
+<h2>The problem</h2>
+<p class="lead">Security teams are often told that a certain type of vulnerability might exist in their code, but not where. Finding the method by hand in a repository with thousands of files is slow. Static analysis tools need a specific rule for each weakness, and LLM-based agents are costly: on the VLoc benchmark, the best one reaches a file-level F1 of only <strong>0.229</strong>.</p>
+<p class="lead">WereVul treats the weakness type, its <strong>CWE</strong> entry, as an incomplete bug report, and searches the repository for the code that best matches it.</p>
+<div class="io">Java repository + CWE ID <span>→</span> ranked list of suspicious methods</div>
+</section>
 
-  <!-- ABOUT -->
-  <div class="section" id="about">
-    <p class="section-label">About</p>
-    <h2 class="section-title">WHAT IS WEREVUL</h2>
-    <p class="about-text">
-      WereVul is an <strong>LLM-assisted framework</strong> that detects, localizes, and proposes fixes
-      for security vulnerabilities in Java repositories. It combines <strong>static analysis</strong> with
-      locally running language models to produce <strong>CWE-classified</strong> vulnerability reports —
-      without ever sending your source code to the cloud.
-    </p>
-  </div>
+<section id="how">
+<h2>How it works</h2>
+<p class="lead">Each scan narrows the repository step by step, so the language model only reads the most relevant code. All models run locally through Ollama.</p>
+<ol class="steps">
+<li><span class="mono">Stage 1</span><h3>Describe the weakness</h3><p>A knowledge base covering 15 CWEs turns the CWE ID into search text: its official name, description and example, plus generated text on what such a bug looks like in Java.</p><span class="tag">Implemented</span></li>
+<li><span class="mono">Stage 2a</span><h3>Search files and methods</h3><p>Keyword search (BM25) and embeddings are combined to keep the top 50 files, then the top 500 methods.</p><span class="tag">Implemented</span></li>
+<li><span class="mono">Stage 2b</span><h3>Re-rank with a local LLM</h3><p>The top 100 methods compete in a tournament judged by Gemma 4 12B. Its ranking is fused with the search ranking.</p><span class="tag">Implemented</span></li>
+<li><span class="mono">Stage 3</span><h3>Follow the call graph</h3><p>Callers and callees of the ranked methods are added as context. The graph is built from source, so the project does not have to compile.</p><span class="tag">Implemented</span></li>
+<li><span class="mono">Stage 4</span><h3>Analyze and explain</h3><p>A local LLM will examine the candidates and write a report that points to the method and lines.</p><span class="tag next">Planned, CS492</span></li>
+</ol>
+</section>
 
-  <!-- TEAM -->
-  <div class="section" id="team">
-    <p class="section-label">People</p>
-    <h2 class="section-title">THE TEAM</h2>
-    <div class="team-grid">
-      <div class="team-card">
-        <div class="avatar">TE</div>
-        <h4>Turan Emre Adıgüzel</h4>
-        <!-- <a href="https://github.com/USERNAME" target="_blank">@username</a> -->
-      </div>
-      <div class="team-card">
-        <div class="avatar">ED</div>
-        <h4>Elif Duman</h4>
-        <!-- <a href="https://github.com/ElifDumand" target="_blank">@ElifDumand</a> -->
-      </div>
-      <div class="team-card">
-        <div class="avatar">UÖ</div>
-        <h4>Umut Övünç Şenol</h4>
-      </div>
-      <div class="team-card">
-        <div class="avatar">MT</div>
-        <h4>Merve Topuz</h4>
-      </div>
-      <div class="team-card">
-        <div class="avatar">ZT</div>
-        <h4>Zeynep Taşevli</h4>
-      </div>
-    </div>
-  </div>
-
-  <!-- LINKS -->
-  <div class="section" id="links">
-    <p class="section-label">Resources</p>
-    <h2 class="section-title">LINKS</h2>
-    <div class="links-grid">
-      <a class="link-card" href="https://github.com/werevul" target="_blank">
-        <div class="link-icon">⌥</div>
-        <div>
-          <h4>GitHub Organization</h4>
-          <p>Source code &amp; repositories</p>
-        </div>
-      </a>
-      <a class="link-card" href="https://github.com/werevul/werevul.github.io/tree/main/slides" target="_blank">
-        <div class="link-icon">◈</div>
-        <div>
-          <h4>Presentation Slides</h4>
-          <p>Project introduction deck</p>
-        </div>
-      </a>
-      <a class="link-card" href="https://github.com/werevul/werevul.github.io/tree/main/reports" target="_blank">
-        <div class="link-icon">▤</div>
-        <div>
-          <h4>Reports</h4>
-          <p>Project deliverables &amp; documents</p>
-        </div>
-      </a>
-    </div>
-  </div>
-
+<section id="product">
+<h2>The product</h2>
+<p class="lead">WereVul runs as a small web app on your own machine. Add a project folder, choose the CWEs to look for and start a scan.</p>
+<figure><img src="assets/cwe-knowledge.webp" width="1600" height="900" alt="WereVul CWE knowledge screen, listing the supported weaknesses and the search text used for the selected one"><figcaption>The CWE knowledge screen shows exactly what the search is given for each weakness.</figcaption></figure>
+<div class="feats">
+<div><h3>Ranked methods with their code</h3><p>Open any result to read the full method, or search across earlier scans.</p></div>
+<div><h3>Call map</h3><p>See which methods call a suspicious one, and which methods it calls.</p></div>
+<div><h3>JSON and SARIF export</h3><p>Use the results in other code scanning tools.</p></div>
+<div><h3>Built-in benchmark view</h3><p>Compare rankings with known vulnerabilities from Vul4J. The answers are never shown to the search or the model.</p></div>
 </div>
+</section>
 
-<footer>
-  <strong>WEREVUL</strong>
-  <span>CS491 Senior Design Project &nbsp;·&nbsp; Bilkent University</span>
-</footer>
+<section id="results">
+<h2>Results so far</h2>
+<p class="lead">These are preliminary results from December 2026. Hit@K is the share of cases where the truly vulnerable method appears in the first K results.</p>
+<div class="scroll"><table>
+<thead><tr><th>What we tested</th><th>Metric</th><th class="n">Baseline</th><th class="n">WereVul</th></tr></thead>
+<tbody>
+<tr><td>LLM tournament<small>Test set, before and after re-ranking</small></td><td>Hit@5</td><td class="n">0.152</td><td class="n">0.273</td></tr>
+<tr><td>Generated bug report as the query<small>66 test instances, compared with the MITRE text. Not yet significant (p = 0.11)</small></td><td>Hit@100</td><td class="n">0.515</td><td class="n">0.581</td></tr>
+</tbody></table></div>
+<p class="note">As a control, we gave the search a report for a different CWE. Hit@100 fell from 0.587 to 0.373 (p = 0.005), which suggests that the content of the report matters.</p>
+<h3 class="sub">Choosing a local model</h3>
+<div class="scroll"><table>
+<thead><tr><th>Model (Q4)</th><th class="n">File Recall@20</th><th class="n">Method Recall@20</th><th class="n">Mean LLM time</th></tr></thead>
+<tbody>
+<tr><td>Gemma 4 12B</td><td class="n">53.3%</td><td class="n">26.7%</td><td class="n">208 s</td></tr>
+<tr><td>Ministral 3 8B</td><td class="n">46.7%</td><td class="n">26.7%</td><td class="n">178 s</td></tr>
+<tr><td>Qwen3.5 9B</td><td class="n">33.3%</td><td class="n">17.8%</td><td class="n">113 s</td></tr>
+<tr><td>Qwen2.5-Coder 7B</td><td class="n">26.7%</td><td class="n">20.0%</td><td class="n">101 s</td></tr>
+<tr><td>Granite 4.2 8B</td><td class="n">26.7%</td><td class="n">11.1%</td><td class="n">145 s</td></tr>
+</tbody></table></div>
+<p class="note">Exploratory comparison on 15 Vul4J instances with an earlier version of the pipeline.</p>
+<h3 class="sub">Call graph accuracy</h3>
+<p class="lead">Checked against real calls recorded from Vul4J tests, our call graph finds 774 of 848. CodeQL finds 771, but needs to build the project first.</p>
+</section>
 
+<section id="plan">
+<h2>Project plan</h2>
+<p class="lead">CS491 delivered a working Stage 1–3 pipeline with a web interface. CS492 adds Stage 4, a larger independent evaluation and a research paper.</p>
+<div class="scroll"><table>
+<thead><tr><th>Work package</th><th>Dates</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Problem analysis and literature review</td><td class="when">Sep – Oct 2026</td><td><span class="tag">Done</span></td></tr>
+<tr><td>Benchmark and ground truth preparation</td><td class="when">Oct – Nov 2026</td><td><span class="tag">Done</span></td></tr>
+<tr><td>Stage 1: CWE query and report generation</td><td class="when">Oct – Dec 2026</td><td><span class="tag">Done</span></td></tr>
+<tr><td>Stage 2: retrieval and LLM re-ranking</td><td class="when">Oct – Dec 2026</td><td><span class="tag">Done</span></td></tr>
+<tr><td>Stages 3–4: call graph and LLM analysis</td><td class="when">Nov 2026 – Mar 2027</td><td><span class="tag on">In progress</span></td></tr>
+<tr><td>Web UI and integration</td><td class="when">Nov 2026 – Apr 2027</td><td><span class="tag on">In progress</span></td></tr>
+<tr><td>Independent evaluation and paper</td><td class="when">Dec 2026 – May 2027</td><td><span class="tag on">In progress</span></td></tr>
+<tr><td>Reports, website and demos</td><td class="when">Sep 2026 – May 2027</td><td><span class="tag on">Ongoing</span></td></tr>
+</tbody></table></div>
+<p class="note">Next milestones: integrated pipeline in April 2027, final report and demo in May 2027. Patch generation, part of our original idea, is not in the current pipeline.</p>
+</section>
+
+<section id="documents">
+<h2>Documents</h2>
+<div class="docs">
+<a href="slides/werevul-cs491-demo-december-2026.pdf"><h3>CS491 demo presentation</h3><p>December 2026, PDF. Problem, project status, architecture and plan.</p></a>
+<a href="slides/CS491%20Werevul%20Tan%C4%B1t%C4%B1m.pdf"><h3>Project introduction</h3><p>October 2026, PDF. Our first presentation, with the original scope.</p></a>
+</div>
+</section>
+
+<section id="team">
+<h2>Team</h2>
+<ul class="team"><li>Turan Emre Adıgüzel</li><li>Elif Duman</li><li>Umut Övünç Şenol</li><li>Merve Topuz</li><li>Zeynep Taşevli</li></ul>
+</section>
+</main>
+<footer><div class="wrap">CS491/CS492 Senior Design Project, Bilkent University · <a href="https://github.com/werevul">GitHub</a></div></footer>
 </body>
 </html>
